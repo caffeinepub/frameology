@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Frameology warm neutral palette */
+    --background: 97 0.008 80; /* warm white */
+    --foreground: 22 0.02 30; /* deep charcoal */
+
+    --card: 96 0.007 75; /* warm cream card */
+    --card-foreground: 22 0.02 30;
+
+    --popover: 97 0.008 80;
+    --popover-foreground: 22 0.02 30;
+
+    --primary: 22 0.02 20; /* near-black charcoal */
+    --primary-foreground: 97 0.008 80;
+
+    --secondary: 88 0.018 75; /* warm stone */
+    --secondary-foreground: 22 0.02 30;
+
+    --muted: 90 0.012 72; /* light warm beige */
+    --muted-foreground: 45 0.015 48; /* warm stone gray */
+
+    --accent: 55 0.06 65; /* warm sand accent */
+    --accent-foreground: 22 0.02 20;
+
+    --destructive: 30 0.18 40;
+    --destructive-foreground: 97 0.008 80;
+
+    --border: 88 0.015 82; /* soft warm border */
+    --input: 88 0.015 82;
+    --ring: 22 0.02 30;
+
+    --radius: 2px;
+
+    --chart-1: 55 0.06 65;
+    --chart-2: 88 0.018 75;
+    --chart-3: 22 0.02 30;
+    --chart-4: 75 0.03 68;
+    --chart-5: 45 0.04 55;
+
+    --sidebar: 96 0.007 75;
+    --sidebar-foreground: 22 0.02 30;
+    --sidebar-primary: 22 0.02 20;
+    --sidebar-primary-foreground: 97 0.008 80;
+    --sidebar-accent: 90 0.012 72;
+    --sidebar-accent-foreground: 22 0.02 30;
+    --sidebar-border: 88 0.015 82;
+    --sidebar-ring: 22 0.02 30;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+  .font-body {
+    font-family: "DM Sans", sans-serif;
+  }
+
+  /* Grain texture overlay */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Letterpress text effect */
+  .text-letterpress {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4), 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Product card hover */
+.product-card .overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.product-card:hover .overlay {
+  opacity: 1;
+}
+.product-card .product-img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover .product-img {
+  transform: scale(1.04);
+}
+
+/* Nav transition */
+.nav-scrolled {
+  background: oklch(97 0.008 80 / 0.96) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid oklch(88 0.015 82);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.04);
+}
